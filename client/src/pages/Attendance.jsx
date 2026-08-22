@@ -79,19 +79,19 @@ export default function Attendance() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden text-slate-800">
         
         {/* Header */}
-        <div className="flex justify-between items-center px-8 py-5 border-b border-slate-200">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 sm:px-8 py-5 border-b border-slate-200">
           <h1 className="text-2xl font-bold flex items-center text-slate-900">
             <CalendarIcon className="w-7 h-7 mr-3 text-blue-600" />
             Attendance
           </h1>
-          <div className="flex items-center text-blue-600 font-semibold bg-blue-50/80 px-5 py-2.5 rounded-lg text-lg">
+          <div className="flex items-center text-blue-600 font-semibold bg-blue-50/80 px-4 py-2 rounded-lg text-base w-fit">
             <CalendarIcon className="w-5 h-5 mr-2" />
             {dateString}
           </div>
         </div>
 
         {/* Class Selection */}
-        <div className="px-8 py-6 border-b border-slate-200 flex items-center">
+        <div className="px-6 sm:px-8 py-6 border-b border-slate-200 flex items-center">
           <span className="font-bold text-slate-800 mr-3 text-xl">Class:</span>
           <div className="relative">
             <select 
@@ -110,14 +110,14 @@ export default function Attendance() {
         </div>
 
         {/* Stats Row */}
-        <div className="px-8 py-5 border-b border-slate-200 flex justify-between items-center bg-white">
-          <div className="flex gap-10 text-lg font-semibold">
+        <div className="px-6 sm:px-8 py-5 border-b border-slate-200 flex flex-col sm:flex-row gap-4 sm:items-center justify-between bg-white">
+          <div className="flex gap-8 text-lg font-semibold">
             <div className="text-green-600">Present: {presentCount}</div>
             <div className="text-red-500">Absent: {absentCount}</div>
           </div>
           <button 
             onClick={handleMarkAllPresent}
-            className="flex items-center text-blue-600 border-2 border-blue-600 font-semibold px-5 py-2.5 rounded-lg hover:bg-blue-50 transition-colors"
+            className="flex items-center justify-center text-blue-600 border-2 border-blue-600 font-semibold px-5 py-2.5 rounded-lg hover:bg-blue-50 transition-colors w-full sm:w-auto"
           >
             <Users className="w-5 h-5 mr-2" />
             Mark All Present
@@ -140,7 +140,7 @@ export default function Attendance() {
                   <td className="px-8 py-6 text-center font-semibold text-slate-800 border-r border-slate-200">{student.rollNo}</td>
                   <td className="px-8 py-6 font-medium text-slate-800 border-r border-slate-200 text-lg">{student.name}</td>
                   <td className="px-8 py-6">
-                    <div className="flex justify-center gap-16">
+                    <div className="flex justify-center gap-8 sm:gap-16">
                       {/* Present Radio */}
                       <label className="flex items-center cursor-pointer group">
                         <div className={`w-6 h-6 rounded-full border-[2.5px] flex items-center justify-center mr-3 transition-colors ${attendance[student.id] === 'present' ? 'border-[#18933b]' : 'border-slate-300 group-hover:border-[#18933b]/60'}`}>
